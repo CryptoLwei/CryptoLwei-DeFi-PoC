@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - '.vscode/**'
+      - '.idea/**'
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  CryptoLwei-DeFi-PoC-contracts-validate:
+    name: Run CryptoLwei-DeFi-PoC-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/CryptoLwei-DeFi-PoC-contracts-ci.yaml
+
+  CryptoLwei-DeFi-PoC-contracts-release:
+    name: Run CryptoLwei-DeFi-PoC-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/CryptoLwei-DeFi-PoC-contracts-cd.yaml
+    needs: CryptoLwei-DeFi-PoC-contracts-validate
+
+  CryptoLwei-DeFi-PoC-frontend-validate:
+    name: Run CryptoLwei-DeFi-PoC-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/CryptoLwei-DeFi-PoC-frontend-ci.yaml
+
+  CryptoLwei-DeFi-PoC-frontend-release:
+    name: Run CryptoLwei-DeFi-PoC-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/CryptoLwei-DeFi-PoC-frontend-cd.yaml
+    needs: CryptoLwei-DeFi-PoC-frontend-validate

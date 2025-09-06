@@ -1,0 +1,14 @@
+name: Pull Request validation
+
+on: [pull_request]
+
+
+jobs:
+  CryptoLwei-DeFi-PoC-contracts-ci:
+    name: Run CryptoLwei-DeFi-PoC-contracts validation
+    uses: ./.github/workflows/CryptoLwei-DeFi-PoC-contracts-ci.yaml
+
+  CryptoLwei-DeFi-PoC-frontend-ci:
+    name: Run CryptoLwei-DeFi-PoC-frontend validation
+    uses: ./.github/workflows/CryptoLwei-DeFi-PoC-frontend-ci.yaml
+
