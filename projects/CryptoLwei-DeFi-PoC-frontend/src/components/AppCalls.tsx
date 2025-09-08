@@ -1,17 +1,17 @@
+import { AlgorandClient } from '@algorandfoundation/algokit-utils'
+import { OnSchemaBreak, OnUpdate } from '@algorandfoundation/algokit-utils/types/app'
 import { useWallet } from '@txnlab/use-wallet-react'
 import { useSnackbar } from 'notistack'
 import { useState } from 'react'
 import { ChallengeFactory } from '../contracts/Challenge'
-import { OnSchemaBreak, OnUpdate } from '@algorandfoundation/algokit-utils/types/app'
 import { getAlgodConfigFromViteEnvironment, getIndexerConfigFromViteEnvironment } from '../utils/network/getAlgoClientConfigs'
-import { AlgorandClient } from '@algorandfoundation/algokit-utils'
 
 interface AppCallsInterface {
   openModal: boolean
-  setModalState: (value: boolean) => void
+  setAppCallsModalState: (value: boolean) => void
 }
 
-const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
+const AppCalls = ({ openModal, setAppCallsModalState }: AppCallsInterface) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [contractInput, setContractInput] = useState<string>('')
   const { enqueueSnackbar } = useSnackbar()
@@ -49,6 +49,7 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
       })
 
     if (!deployResult) {
+      setAppCallsModalState(false)
       return
     }
 
@@ -57,6 +58,7 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
     const response = await appClient.send.hello({ args: { name: contractInput } }).catch((e: Error) => {
       enqueueSnackbar(`Error calling the contract: ${e.message}`, { variant: 'error' })
       setLoading(false)
+      setAppCallsModalState(false)
       return undefined
     })
 
@@ -66,16 +68,17 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
 
     enqueueSnackbar(`Response from the contract: ${response.return}`, { variant: 'success' })
     setLoading(false)
+    setAppCallsModalState(false)
   }
 
   return (
     <dialog id="appcalls_modal" className={`modal ${openModal ? 'modal-open' : ''} bg-slate-200`}>
       <form method="dialog" className="modal-box">
-        <h3 className="font-bold text-lg">Say hello to your Algorand smart contract</h3>
+        <h3 className="font-bold text-lg">What is your name?</h3>
         <br />
         <input
           type="text"
-          placeholder="Provide input to hello function"
+          placeholder="What is your name?"
           className="input input-bordered w-full"
           value={contractInput}
           onChange={(e) => {
@@ -83,7 +86,7 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
           }}
         />
         <div className="modal-action ">
-          <button className="btn" onClick={() => setModalState(!openModal)}>
+          <button className="btn" onClick={() => setAppCallsModalState(false)}>
             Close
           </button>
           <button className={`btn`} onClick={sendAppCall}>

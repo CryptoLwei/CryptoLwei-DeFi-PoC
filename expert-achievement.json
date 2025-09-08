@@ -1,0 +1,19 @@
+// expert-achievement.json
+{
+  "name": "CryptoLwei • Algorand Grandmaster",
+  "description": "Elite Algorand DeFi expert with comprehensive mastery of all modules. Capable of building DeFi protocols, governance participation, and advanced security auditing.",
+  "image": "ipfs://bafybeiecjj5vm33bqtknvx5awd3hzoalm66yj4sjmy3sypvwhbfekd5zdu",
+  "image_mimetype": "image/png",
+  "properties": {
+    "protocol": "CryptoLwei",
+    "network": "Algorand TestNet",
+    "module": "Complete Mastery",
+    "achievement": "Algorand Grandmaster",
+    "tier": "Expert",
+    "lessons_completed": 12,
+    "topics_mastered": ["Governance & DAOs", "Cross-Chain Bridges", "Options & Derivatives", "Flash Loans", "Security Auditing", "Protocol Development"],
+    "version": "1.0",
+    "date_earned": "2025-01-01",
+    "rarity": "Legendary"
+  }
+}

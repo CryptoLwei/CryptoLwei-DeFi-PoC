@@ -1,0 +1,19 @@
+// intermediate-achievement.json
+{
+  "name": "CryptoLwei • DeFi Explorer",
+  "description": "Mastered DeFi fundamentals and Algorand Standard Assets. Understands AMMs, liquidity pools, yield farming, and ASA tokenomics.",
+  "image": "ipfs://bafybeihfrqltjn543vfpmg7njxvqra54snctj2eikj3l54xbhlgfr6igvy",
+  "image_mimetype": "image/png",
+  "properties": {
+    "protocol": "CryptoLwei",
+    "network": "Algorand TestNet",
+    "module": "DeFi Fundamentals",
+    "achievement": "DeFi Explorer",
+    "tier": "Intermediate",
+    "lessons_completed": 4,
+    "topics_mastered": ["AMM Mechanics", "Liquidity Provision", "Yield Farming", "ASA Creation", "NFT Standards"],
+    "version": "1.0",
+    "date_earned": "2025-01-01",
+    "rarity": "Uncommon"
+  }
+}

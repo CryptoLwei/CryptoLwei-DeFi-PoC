@@ -1,0 +1,19 @@
+// advanced-achievement.json
+{
+  "name": "CryptoLwei • Protocol Master",
+  "description": "Advanced DeFi strategist with deep knowledge of AMM trading, yield optimization, and risk management. Expert in arbitrage and liquidity mining strategies.",
+  "image": "ipfs://bafybeif6t7ur5il2m4wcizvcva2le3kcbigeewqfap63mtp5eyin6jhk5q",
+  "image_mimetype": "image/png",
+  "properties": {
+    "protocol": "CryptoLwei",
+    "network": "Algorand TestNet",
+    "module": "Advanced DeFi",
+    "achievement": "Protocol Master",
+    "tier": "Advanced",
+    "lessons_completed": 6,
+    "topics_mastered": ["AMM Mathematics", "Arbitrage Strategies", "MEV", "Portfolio Optimization", "Risk Assessment"],
+    "version": "1.0",
+    "date_earned": "2025-01-01",
+    "rarity": "Rare"
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "version": 3,
+  "sources": [
+    "../../lwei_token/contract.py"
+  ],
+  "mappings": ";;;;;;;;;AAQQ;;;;;;;AAAa;;AAAb;AAHR;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;AAAA;;;AAoBK;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;AAAA;AAAA;;AAVA;;AAAA;AAAA;AAAA;;AAAA;AAVL;;;AAUK;;;AAAA;;;;;;AAAA;AAAA;AAAA;AAAA;;AALA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;;AALL;;AAAA;;;;;;;;;AAUA;;;AAGW;;AAAA;AAAA;AAAoB;;AAApB;AAAX;;;AACmB;;;;;;;;;;AAAP;AAAA;AACC;;AAAoB;;AAApB;AAAb;;;AACmB;;;;;;;;;;AAAP;AAAA;AAEO;;;;;;;;;;AAAP;AAAA",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "smart_contracts.lwei_token.contract.LweiToken.__algopy_entrypoint_with_init",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 1"
+    },
+    "4": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "6": {
+      "op": "bnz main_after_if_else@2",
+      "stack_out": []
+    },
+    "9": {
+      "op": "pushbytes \"admin\"",
+      "defined_out": [
+        "\"admin\""
+      ],
+      "stack_out": [
+        "\"admin\""
+      ]
+    },
+    "16": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "\"admin\"",
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "\"admin\"",
+        "materialized_values%0#0"
+      ]
+    },
+    "18": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "19": {
+      "block": "main_after_if_else@2",
+      "stack_in": [],
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#2"
+      ],
+      "stack_out": [
+        "tmp%0#2"
+      ]
+    },
+    "21": {
+      "op": "bz main_bare_routing@8",
+      "stack_out": []
+    },
+    "24": {
+      "op": "pushbytess 0xac411c08 0xb8ffe3e8 0x04514f50 // method \"setup()string\", method \"get_reward_amount(uint64)uint64\", method \"validate_lesson_completion(address,uint64)bool\"",
+      "defined_out": [
+        "Method(get_reward_amount(uint64)uint64)",
+        "Method(setup()string)",
+        "Method(validate_lesson_completion(address,uint64)bool)"
+      ],
+      "stack_out": [
+        "Method(setup()string)",
+        "Method(get_reward_amount(uint64)uint64)",
+        "Method(validate_lesson_completion(address,uint64)bool)"
+      ]
+    },
+    "41": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(get_reward_amount(uint64)uint64)",
+        "Method(setup()string)",
+        "Method(validate_lesson_completion(address,uint64)bool)",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "Method(setup()string)",
+        "Method(get_reward_amount(uint64)uint64)",
+        "Method(validate_lesson_completion(address,uint64)bool)",
+        "tmp%2#0"
+      ]
+    },
+    "44": {
+      "op": "match main_setup_route@5 main_get_reward_amount_route@6 main_validate_lesson_completion_route@7",
+      "stack_out": []
+    },
+    "52": {
+      "block": "main_after_if_else@10",
+      "stack_in": [],
+      "op": "pushint 0 // 0",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "54": {
+      "op": "return",
+      "stack_out": []
+    },
+    "55": {
+      "block": "main_validate_lesson_completion_route@7",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%15#0"
+      ],
+      "stack_out": [
+        "tmp%15#0"
+      ]
+    },
+    "57": {
+      "op": "!",
+      "defined_out": [
+        "tmp%16#0"
+      ],
+      "stack_out": [
+        "tmp%16#0"
+      ]
+    },
+    "58": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "59": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%17#0"
+      ],
+      "stack_out": [
+        "tmp%17#0"
+      ]
+    },
+    "61": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "62": {
+      "op": "pushbytes 0x151f7c7580",
+      "defined_out": [
+        "0x151f7c7580"
+      ],
+      "stack_out": [
+        "0x151f7c7580"
+      ]
+    },
+    "69": {
+      "op": "log",
+      "stack_out": []
+    },
+    "70": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "71": {
+      "op": "return",
+      "stack_out": []
+    },
+    "72": {
+      "block": "main_get_reward_amount_route@6",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0"
+      ]
+    },
+    "74": {
+      "op": "!",
+      "defined_out": [
+        "tmp%10#0"
+      ],
+      "stack_out": [
+        "tmp%10#0"
+      ]
+    },
+    "75": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "76": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "78": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "79": {
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "reinterpret_bytes[8]%0#0"
+      ],
+      "stack_out": [
+        "reinterpret_bytes[8]%0#0"
+      ]
+    },
+    "82": {
+      "callsub": "smart_contracts.lwei_token.contract.LweiToken.get_reward_amount",
+      "op": "callsub get_reward_amount",
+      "defined_out": [
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "tmp%13#0"
+      ]
+    },
+    "85": {
+      "op": "pushbytes 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "tmp%13#0",
+        "0x151f7c75"
+      ]
+    },
+    "91": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "tmp%13#0"
+      ]
+    },
+    "92": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%14#0"
+      ],
+      "stack_out": [
+        "tmp%14#0"
+      ]
+    },
+    "93": {
+      "op": "log",
+      "stack_out": []
+    },
+    "94": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "95": {
+      "op": "return",
+      "stack_out": []
+    },
+    "96": {
+      "block": "main_setup_route@5",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "98": {
+      "op": "!",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "99": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "100": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "102": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "103": {
+      "op": "pushbytes 0x151f7c75001f4c77656920546f6b656e20436f6e747261637420496e697469616c697a6564",
+      "defined_out": [
+        "0x151f7c75001f4c77656920546f6b656e20436f6e747261637420496e697469616c697a6564"
+      ],
+      "stack_out": [
+        "0x151f7c75001f4c77656920546f6b656e20436f6e747261637420496e697469616c697a6564"
+      ]
+    },
+    "142": {
+      "op": "log",
+      "stack_out": []
+    },
+    "143": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "144": {
+      "op": "return",
+      "stack_out": []
+    },
+    "145": {
+      "block": "main_bare_routing@8",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%21#0"
+      ],
+      "stack_out": [
+        "tmp%21#0"
+      ]
+    },
+    "147": {
+      "op": "bnz main_after_if_else@10",
+      "stack_out": []
+    },
+    "150": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%22#0"
+      ],
+      "stack_out": [
+        "tmp%22#0"
+      ]
+    },
+    "152": {
+      "op": "!",
+      "defined_out": [
+        "tmp%23#0"
+      ],
+      "stack_out": [
+        "tmp%23#0"
+      ]
+    },
+    "153": {
+      "error": "can only call when creating",
+      "op": "assert // can only call when creating",
+      "stack_out": []
+    },
+    "154": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "155": {
+      "op": "return",
+      "stack_out": []
+    },
+    "156": {
+      "subroutine": "smart_contracts.lwei_token.contract.LweiToken.get_reward_amount",
+      "params": {
+        "lesson_id#0": "bytes"
+      },
+      "block": "get_reward_amount",
+      "stack_in": [],
+      "op": "proto 1 1"
+    },
+    "159": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "lesson_id#0 (copy)"
+      ],
+      "stack_out": [
+        "lesson_id#0 (copy)"
+      ]
+    },
+    "161": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "162": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0"
+      ]
+    },
+    "163": {
+      "op": "pushint 2 // 2",
+      "defined_out": [
+        "2",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0",
+        "2"
+      ]
+    },
+    "165": {
+      "op": "<=",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0"
+      ]
+    },
+    "166": {
+      "op": "bz get_reward_amount_else_body@2",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "169": {
+      "op": "pushbytes 0x0000000000000019",
+      "defined_out": [
+        "0x0000000000000019",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0x0000000000000019"
+      ]
+    },
+    "179": {
+      "op": "swap"
+    },
+    "180": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "181": {
+      "block": "get_reward_amount_else_body@2",
+      "stack_in": [
+        "tmp%0#0"
+      ],
+      "op": "frame_dig 0",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0"
+      ]
+    },
+    "183": {
+      "op": "pushint 4 // 4",
+      "defined_out": [
+        "4",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0",
+        "4"
+      ]
+    },
+    "185": {
+      "op": "<=",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%3#0"
+      ]
+    },
+    "186": {
+      "op": "bz get_reward_amount_else_body@4",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "189": {
+      "op": "pushbytes 0x0000000000000028",
+      "defined_out": [
+        "0x0000000000000028",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0x0000000000000028"
+      ]
+    },
+    "199": {
+      "op": "swap"
+    },
+    "200": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "201": {
+      "block": "get_reward_amount_else_body@4",
+      "stack_in": [
+        "tmp%0#0"
+      ],
+      "op": "pushbytes 0x000000000000004b",
+      "defined_out": [
+        "0x000000000000004b"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0x000000000000004b"
+      ]
+    },
+    "211": {
+      "op": "swap"
+    },
+    "212": {
+      "retsub": true,
+      "op": "retsub"
+    }
+  }
+}

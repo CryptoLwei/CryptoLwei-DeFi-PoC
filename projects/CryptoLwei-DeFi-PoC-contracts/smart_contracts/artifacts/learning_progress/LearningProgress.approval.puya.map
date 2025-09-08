@@ -1,0 +1,1225 @@
+{
+  "version": 3,
+  "sources": [
+    "../../learning_progress/contract.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAQQ;;;;;;;AAAa;;AAAb;AACA;AAAsB;AAAtB;AACA;AAA+B;AAA/B;AALR;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;;;AAAA;;AAyCK;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAXA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;;AAZA;;AAAA;AAAA;AAAA;;AAAA;AAlBL;;;AAkBK;;;AAAA;AAAA;AAAA;AAAA;AAAA;;AANA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;AALA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;;AAPL;;AAAA;;;;;;;;;AAe0C;AAAA;AAAA;AAAA;AAAA;AAA6B;AAA7B;AAAZ;AAAtB;AAAA;AAAA;AACO;;;AAAP;AAER;;;AAGe;;AAAA;AAAA;AAAA;;;AAA0B;;AAAoB;;AAApB;AAA1B;;;;AAAP;AA4BG;;AAAoB;;AAApB;AAAX;;;AACmB;;;;;;;;;;AAzBP;AAAA;AAAA;AAAA;AAAA;AAAsC;AAAtC;AAD2B;AAA/B;AAAA;AAAA;AAIA;AAAA;AAuBK;;AAAoB;;AAApB;AAAb;;;AACmB;;;;;;;;;;AA7BF;;;AA+BE;;;;;;;;;;AA/BF;;;;;;;AAqBF;AAAA;AAAA;AAAA;AAAqB;AAAA;AAAA;AAAA;AAA5B",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "smart_contracts.learning_progress.contract.LearningProgress.__algopy_entrypoint_with_init",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 1 0"
+    },
+    "5": {
+      "op": "bytecblock \"total_students\" \"total_lessons_completed\" 0x151f7c75 0x0000000000000000"
+    },
+    "60": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "62": {
+      "op": "bnz main_after_if_else@2",
+      "stack_out": []
+    },
+    "65": {
+      "op": "pushbytes \"admin\"",
+      "defined_out": [
+        "\"admin\""
+      ],
+      "stack_out": [
+        "\"admin\""
+      ]
+    },
+    "72": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"admin\"",
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "\"admin\"",
+        "materialized_values%0#0"
+      ]
+    },
+    "74": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "75": {
+      "op": "bytec_0 // \"total_students\"",
+      "defined_out": [
+        "\"total_students\""
+      ],
+      "stack_out": [
+        "\"total_students\""
+      ]
+    },
+    "76": {
+      "op": "bytec_3 // 0x0000000000000000",
+      "defined_out": [
+        "\"total_students\"",
+        "0x0000000000000000"
+      ],
+      "stack_out": [
+        "\"total_students\"",
+        "0x0000000000000000"
+      ]
+    },
+    "77": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "78": {
+      "op": "bytec_1 // \"total_lessons_completed\"",
+      "defined_out": [
+        "\"total_lessons_completed\""
+      ],
+      "stack_out": [
+        "\"total_lessons_completed\""
+      ]
+    },
+    "79": {
+      "op": "bytec_3 // 0x0000000000000000",
+      "stack_out": [
+        "\"total_lessons_completed\"",
+        "0x0000000000000000"
+      ]
+    },
+    "80": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "81": {
+      "block": "main_after_if_else@2",
+      "stack_in": [],
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#2"
+      ],
+      "stack_out": [
+        "tmp%0#2"
+      ]
+    },
+    "83": {
+      "op": "bz main_bare_routing@10",
+      "stack_out": []
+    },
+    "86": {
+      "op": "pushbytess 0xf70b8006 0x6e39ee39 0x3d8cedd8 0x5620c3d5 0xe3fee53a // method \"setup_contract()string\", method \"register_student()bool\", method \"complete_lesson(uint64)uint64\", method \"get_student_stats(address)(uint64,uint64,uint64)\", method \"get_global_stats()(uint64,uint64)\"",
+      "defined_out": [
+        "Method(complete_lesson(uint64)uint64)",
+        "Method(get_global_stats()(uint64,uint64))",
+        "Method(get_student_stats(address)(uint64,uint64,uint64))",
+        "Method(register_student()bool)",
+        "Method(setup_contract()string)"
+      ],
+      "stack_out": [
+        "Method(setup_contract()string)",
+        "Method(register_student()bool)",
+        "Method(complete_lesson(uint64)uint64)",
+        "Method(get_student_stats(address)(uint64,uint64,uint64))",
+        "Method(get_global_stats()(uint64,uint64))"
+      ]
+    },
+    "113": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(complete_lesson(uint64)uint64)",
+        "Method(get_global_stats()(uint64,uint64))",
+        "Method(get_student_stats(address)(uint64,uint64,uint64))",
+        "Method(register_student()bool)",
+        "Method(setup_contract()string)",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "Method(setup_contract()string)",
+        "Method(register_student()bool)",
+        "Method(complete_lesson(uint64)uint64)",
+        "Method(get_student_stats(address)(uint64,uint64,uint64))",
+        "Method(get_global_stats()(uint64,uint64))",
+        "tmp%2#0"
+      ]
+    },
+    "116": {
+      "op": "match main_setup_contract_route@5 main_register_student_route@6 main_complete_lesson_route@7 main_get_student_stats_route@8 main_get_global_stats_route@9",
+      "stack_out": []
+    },
+    "128": {
+      "block": "main_after_if_else@12",
+      "stack_in": [],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "129": {
+      "op": "return",
+      "stack_out": []
+    },
+    "130": {
+      "block": "main_get_global_stats_route@9",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%26#0"
+      ],
+      "stack_out": [
+        "tmp%26#0"
+      ]
+    },
+    "132": {
+      "op": "!",
+      "defined_out": [
+        "tmp%27#0"
+      ],
+      "stack_out": [
+        "tmp%27#0"
+      ]
+    },
+    "133": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "134": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%28#0"
+      ],
+      "stack_out": [
+        "tmp%28#0"
+      ]
+    },
+    "136": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "137": {
+      "callsub": "smart_contracts.learning_progress.contract.LearningProgress.get_global_stats",
+      "op": "callsub get_global_stats",
+      "defined_out": [
+        "elements_to_encode%3#0",
+        "elements_to_encode%4#0"
+      ],
+      "stack_out": [
+        "elements_to_encode%3#0",
+        "elements_to_encode%4#0"
+      ]
+    },
+    "140": {
+      "op": "concat",
+      "defined_out": [
+        "encoded_tuple_buffer%6#0"
+      ],
+      "stack_out": [
+        "encoded_tuple_buffer%6#0"
+      ]
+    },
+    "141": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "encoded_tuple_buffer%6#0"
+      ],
+      "stack_out": [
+        "encoded_tuple_buffer%6#0",
+        "0x151f7c75"
+      ]
+    },
+    "142": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "encoded_tuple_buffer%6#0"
+      ]
+    },
+    "143": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%30#0"
+      ],
+      "stack_out": [
+        "tmp%30#0"
+      ]
+    },
+    "144": {
+      "op": "log",
+      "stack_out": []
+    },
+    "145": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "146": {
+      "op": "return",
+      "stack_out": []
+    },
+    "147": {
+      "block": "main_get_student_stats_route@8",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%21#0"
+      ],
+      "stack_out": [
+        "tmp%21#0"
+      ]
+    },
+    "149": {
+      "op": "!",
+      "defined_out": [
+        "tmp%22#0"
+      ],
+      "stack_out": [
+        "tmp%22#0"
+      ]
+    },
+    "150": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "151": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%23#0"
+      ],
+      "stack_out": [
+        "tmp%23#0"
+      ]
+    },
+    "153": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "154": {
+      "op": "pushbytes 0x151f7c75000000000000000200000000000000370000000000000002",
+      "defined_out": [
+        "0x151f7c75000000000000000200000000000000370000000000000002"
+      ],
+      "stack_out": [
+        "0x151f7c75000000000000000200000000000000370000000000000002"
+      ]
+    },
+    "184": {
+      "op": "log",
+      "stack_out": []
+    },
+    "185": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "186": {
+      "op": "return",
+      "stack_out": []
+    },
+    "187": {
+      "block": "main_complete_lesson_route@7",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%15#0"
+      ],
+      "stack_out": [
+        "tmp%15#0"
+      ]
+    },
+    "189": {
+      "op": "!",
+      "defined_out": [
+        "tmp%16#0"
+      ],
+      "stack_out": [
+        "tmp%16#0"
+      ]
+    },
+    "190": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "191": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%17#0"
+      ],
+      "stack_out": [
+        "tmp%17#0"
+      ]
+    },
+    "193": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "194": {
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "reinterpret_bytes[8]%0#0"
+      ],
+      "stack_out": [
+        "reinterpret_bytes[8]%0#0"
+      ]
+    },
+    "197": {
+      "callsub": "smart_contracts.learning_progress.contract.LearningProgress.complete_lesson",
+      "op": "callsub complete_lesson",
+      "defined_out": [
+        "tmp%19#0"
+      ],
+      "stack_out": [
+        "tmp%19#0"
+      ]
+    },
+    "200": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "tmp%19#0"
+      ],
+      "stack_out": [
+        "tmp%19#0",
+        "0x151f7c75"
+      ]
+    },
+    "201": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "tmp%19#0"
+      ]
+    },
+    "202": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%20#0"
+      ],
+      "stack_out": [
+        "tmp%20#0"
+      ]
+    },
+    "203": {
+      "op": "log",
+      "stack_out": []
+    },
+    "204": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "205": {
+      "op": "return",
+      "stack_out": []
+    },
+    "206": {
+      "block": "main_register_student_route@6",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0"
+      ]
+    },
+    "208": {
+      "op": "!",
+      "defined_out": [
+        "tmp%10#0"
+      ],
+      "stack_out": [
+        "tmp%10#0"
+      ]
+    },
+    "209": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "210": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "212": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "213": {
+      "callsub": "smart_contracts.learning_progress.contract.LearningProgress.register_student",
+      "op": "callsub register_student",
+      "defined_out": [
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "tmp%13#0"
+      ]
+    },
+    "216": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "tmp%13#0",
+        "0x151f7c75"
+      ]
+    },
+    "217": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "tmp%13#0"
+      ]
+    },
+    "218": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%14#0"
+      ],
+      "stack_out": [
+        "tmp%14#0"
+      ]
+    },
+    "219": {
+      "op": "log",
+      "stack_out": []
+    },
+    "220": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "221": {
+      "op": "return",
+      "stack_out": []
+    },
+    "222": {
+      "block": "main_setup_contract_route@5",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "224": {
+      "op": "!",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "225": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "226": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "228": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "229": {
+      "op": "pushbytes 0x151f7c7500264c6561726e696e672050726f677265737320436f6e747261637420496e697469616c697a6564",
+      "defined_out": [
+        "0x151f7c7500264c6561726e696e672050726f677265737320436f6e747261637420496e697469616c697a6564"
+      ],
+      "stack_out": [
+        "0x151f7c7500264c6561726e696e672050726f677265737320436f6e747261637420496e697469616c697a6564"
+      ]
+    },
+    "275": {
+      "op": "log",
+      "stack_out": []
+    },
+    "276": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "277": {
+      "op": "return",
+      "stack_out": []
+    },
+    "278": {
+      "block": "main_bare_routing@10",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%31#0"
+      ],
+      "stack_out": [
+        "tmp%31#0"
+      ]
+    },
+    "280": {
+      "op": "bnz main_after_if_else@12",
+      "stack_out": []
+    },
+    "283": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%32#0"
+      ],
+      "stack_out": [
+        "tmp%32#0"
+      ]
+    },
+    "285": {
+      "op": "!",
+      "defined_out": [
+        "tmp%33#0"
+      ],
+      "stack_out": [
+        "tmp%33#0"
+      ]
+    },
+    "286": {
+      "error": "can only call when creating",
+      "op": "assert // can only call when creating",
+      "stack_out": []
+    },
+    "287": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "288": {
+      "op": "return",
+      "stack_out": []
+    },
+    "289": {
+      "subroutine": "smart_contracts.learning_progress.contract.LearningProgress.register_student",
+      "params": {},
+      "block": "register_student",
+      "stack_in": [],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "290": {
+      "op": "bytec_0 // \"total_students\"",
+      "defined_out": [
+        "\"total_students\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"total_students\""
+      ]
+    },
+    "291": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "292": {
+      "error": "check self.total_students exists",
+      "op": "assert // check self.total_students exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "293": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "294": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "1"
+      ]
+    },
+    "295": {
+      "op": "+",
+      "defined_out": [
+        "to_encode%0#0"
+      ],
+      "stack_out": [
+        "to_encode%0#0"
+      ]
+    },
+    "296": {
+      "op": "itob",
+      "defined_out": [
+        "val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%0#0"
+      ]
+    },
+    "297": {
+      "op": "bytec_0 // \"total_students\"",
+      "stack_out": [
+        "val_as_bytes%0#0",
+        "\"total_students\""
+      ]
+    },
+    "298": {
+      "op": "swap",
+      "stack_out": [
+        "\"total_students\"",
+        "val_as_bytes%0#0"
+      ]
+    },
+    "299": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "300": {
+      "op": "pushbytes 0x80",
+      "defined_out": [
+        "0x80"
+      ],
+      "stack_out": [
+        "0x80"
+      ]
+    },
+    "303": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "304": {
+      "subroutine": "smart_contracts.learning_progress.contract.LearningProgress.complete_lesson",
+      "params": {
+        "lesson_id#0": "bytes"
+      },
+      "block": "complete_lesson",
+      "stack_in": [],
+      "op": "proto 1 1"
+    },
+    "307": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "lesson_id#0 (copy)"
+      ],
+      "stack_out": [
+        "lesson_id#0 (copy)"
+      ]
+    },
+    "309": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "310": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0"
+      ]
+    },
+    "311": {
+      "op": "bz complete_lesson_bool_false@3",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "314": {
+      "op": "frame_dig 0",
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0"
+      ]
+    },
+    "316": {
+      "op": "pushint 6 // 6",
+      "defined_out": [
+        "6",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0",
+        "6"
+      ]
+    },
+    "318": {
+      "op": "<=",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%3#0"
+      ]
+    },
+    "319": {
+      "op": "bz complete_lesson_bool_false@3",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "322": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "and_result%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "and_result%0#0"
+      ]
+    },
+    "323": {
+      "block": "complete_lesson_bool_merge@4",
+      "stack_in": [
+        "tmp%0#0",
+        "and_result%0#0"
+      ],
+      "error": "Invalid lesson ID",
+      "op": "assert // Invalid lesson ID",
+      "defined_out": [],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "324": {
+      "op": "frame_dig 0",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0"
+      ]
+    },
+    "326": {
+      "op": "pushint 2 // 2",
+      "defined_out": [
+        "2",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0",
+        "2"
+      ]
+    },
+    "328": {
+      "op": "<=",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%1#1"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#1"
+      ]
+    },
+    "329": {
+      "op": "bz complete_lesson_else_body@7",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "332": {
+      "op": "pushbytes 0x0000000000000019",
+      "defined_out": [
+        "reward#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0"
+      ]
+    },
+    "342": {
+      "block": "complete_lesson_after_inlined_smart_contracts.learning_progress.contract.LearningProgress._calculate_reward@10",
+      "stack_in": [
+        "tmp%0#0",
+        "reward#0"
+      ],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "0"
+      ]
+    },
+    "343": {
+      "op": "bytec_1 // \"total_lessons_completed\"",
+      "defined_out": [
+        "\"total_lessons_completed\"",
+        "0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "0",
+        "\"total_lessons_completed\""
+      ]
+    },
+    "344": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "345": {
+      "error": "check self.total_lessons_completed exists",
+      "op": "assert // check self.total_lessons_completed exists",
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "346": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "tmp%4#0"
+      ]
+    },
+    "347": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "tmp%4#0",
+        "1"
+      ]
+    },
+    "348": {
+      "op": "+",
+      "defined_out": [
+        "to_encode%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "to_encode%0#0"
+      ]
+    },
+    "349": {
+      "op": "itob",
+      "defined_out": [
+        "val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "val_as_bytes%0#0"
+      ]
+    },
+    "350": {
+      "op": "bytec_1 // \"total_lessons_completed\"",
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "val_as_bytes%0#0",
+        "\"total_lessons_completed\""
+      ]
+    },
+    "351": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0",
+        "\"total_lessons_completed\"",
+        "val_as_bytes%0#0"
+      ]
+    },
+    "352": {
+      "op": "app_global_put",
+      "defined_out": [
+        "reward#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0"
+      ]
+    },
+    "353": {
+      "op": "swap"
+    },
+    "354": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "355": {
+      "block": "complete_lesson_else_body@7",
+      "stack_in": [
+        "tmp%0#0"
+      ],
+      "op": "frame_dig 0",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0"
+      ]
+    },
+    "357": {
+      "op": "pushint 4 // 4",
+      "defined_out": [
+        "4",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0",
+        "4"
+      ]
+    },
+    "359": {
+      "op": "<=",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%3#0"
+      ]
+    },
+    "360": {
+      "op": "bz complete_lesson_else_body@9",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "363": {
+      "op": "pushbytes 0x0000000000000028",
+      "defined_out": [
+        "reward#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0"
+      ]
+    },
+    "373": {
+      "op": "b complete_lesson_after_inlined_smart_contracts.learning_progress.contract.LearningProgress._calculate_reward@10"
+    },
+    "376": {
+      "block": "complete_lesson_else_body@9",
+      "stack_in": [
+        "tmp%0#0"
+      ],
+      "op": "pushbytes 0x000000000000004b",
+      "defined_out": [
+        "reward#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "reward#0"
+      ]
+    },
+    "386": {
+      "op": "b complete_lesson_after_inlined_smart_contracts.learning_progress.contract.LearningProgress._calculate_reward@10"
+    },
+    "389": {
+      "block": "complete_lesson_bool_false@3",
+      "stack_in": [
+        "tmp%0#0"
+      ],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "and_result%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "and_result%0#0"
+      ]
+    },
+    "390": {
+      "op": "b complete_lesson_bool_merge@4"
+    },
+    "393": {
+      "subroutine": "smart_contracts.learning_progress.contract.LearningProgress.get_global_stats",
+      "params": {},
+      "block": "get_global_stats",
+      "stack_in": [],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "394": {
+      "op": "bytec_0 // \"total_students\"",
+      "defined_out": [
+        "\"total_students\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"total_students\""
+      ]
+    },
+    "395": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "396": {
+      "error": "check self.total_students exists",
+      "op": "assert // check self.total_students exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "397": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "maybe_value%0#0",
+        "0"
+      ]
+    },
+    "398": {
+      "op": "bytec_1 // \"total_lessons_completed\"",
+      "defined_out": [
+        "\"total_lessons_completed\"",
+        "0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "0",
+        "\"total_lessons_completed\""
+      ]
+    },
+    "399": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%1#0",
+        "maybe_value%0#0",
+        "maybe_value%1#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "400": {
+      "error": "check self.total_lessons_completed exists",
+      "op": "assert // check self.total_lessons_completed exists",
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "401": {
+      "retsub": true,
+      "op": "retsub"
+    }
+  }
+}

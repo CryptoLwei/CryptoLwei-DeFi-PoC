@@ -1,0 +1,127 @@
+#pragma version 10
+#pragma typetrack false
+
+// smart_contracts.lwei_token.contract.LweiToken.__algopy_entrypoint_with_init() -> uint64:
+main:
+    intcblock 1
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/lwei_token/contract.py:9
+    // self.admin = arc4.Address()
+    pushbytes "admin"
+    global ZeroAddress
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/lwei_token/contract.py:6
+    // class LweiToken(ARC4Contract):
+    txn NumAppArgs
+    bz main_bare_routing@8
+    pushbytess 0xac411c08 0xb8ffe3e8 0x04514f50 // method "setup()string", method "get_reward_amount(uint64)uint64", method "validate_lesson_completion(address,uint64)bool"
+    txna ApplicationArgs 0
+    match main_setup_route@5 main_get_reward_amount_route@6 main_validate_lesson_completion_route@7
+
+main_after_if_else@10:
+    // smart_contracts/lwei_token/contract.py:6
+    // class LweiToken(ARC4Contract):
+    pushint 0 // 0
+    return
+
+main_validate_lesson_completion_route@7:
+    // smart_contracts/lwei_token/contract.py:26
+    // @abimethod
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    pushbytes 0x151f7c7580
+    log
+    intc_0 // 1
+    return
+
+main_get_reward_amount_route@6:
+    // smart_contracts/lwei_token/contract.py:16
+    // @abimethod
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    // smart_contracts/lwei_token/contract.py:6
+    // class LweiToken(ARC4Contract):
+    txna ApplicationArgs 1
+    // smart_contracts/lwei_token/contract.py:16
+    // @abimethod
+    callsub get_reward_amount
+    pushbytes 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+main_setup_route@5:
+    // smart_contracts/lwei_token/contract.py:11
+    // @abimethod
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    pushbytes 0x151f7c75001f4c77656920546f6b656e20436f6e747261637420496e697469616c697a6564
+    log
+    intc_0 // 1
+    return
+
+main_bare_routing@8:
+    // smart_contracts/lwei_token/contract.py:6
+    // class LweiToken(ARC4Contract):
+    txn OnCompletion
+    bnz main_after_if_else@10
+    txn ApplicationID
+    !
+    assert // can only call when creating
+    intc_0 // 1
+    return
+
+
+// smart_contracts.lwei_token.contract.LweiToken.get_reward_amount(lesson_id: bytes) -> bytes:
+get_reward_amount:
+    // smart_contracts/lwei_token/contract.py:16-17
+    // @abimethod
+    // def get_reward_amount(self, lesson_id: arc4.UInt64) -> arc4.UInt64:
+    proto 1 1
+    // smart_contracts/lwei_token/contract.py:19
+    // if lesson_id.native <= 2:
+    frame_dig -1
+    btoi
+    dup
+    pushint 2 // 2
+    <=
+    bz get_reward_amount_else_body@2
+    // smart_contracts/lwei_token/contract.py:20
+    // return arc4.UInt64(25)  # Beginner lessons: 25 Lwei
+    pushbytes 0x0000000000000019
+    swap
+    retsub
+
+get_reward_amount_else_body@2:
+    // smart_contracts/lwei_token/contract.py:21
+    // elif lesson_id.native <= 4:
+    frame_dig 0
+    pushint 4 // 4
+    <=
+    bz get_reward_amount_else_body@4
+    // smart_contracts/lwei_token/contract.py:22
+    // return arc4.UInt64(40)  # Intermediate lessons: 40 Lwei
+    pushbytes 0x0000000000000028
+    swap
+    retsub
+
+get_reward_amount_else_body@4:
+    // smart_contracts/lwei_token/contract.py:24
+    // return arc4.UInt64(75)  # Advanced lessons: 75 Lwei
+    pushbytes 0x000000000000004b
+    swap
+    retsub

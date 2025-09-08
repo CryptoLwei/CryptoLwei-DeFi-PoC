@@ -1,0 +1,20 @@
+// beginner-achievement.json
+{
+  "name": "CryptoLwei • Algorand Foundation",
+  "description": "Completed fundamental lessons on Algorand blockchain and smart contracts. Understands Pure Proof-of-Stake consensus, instant finality, and PyTeal programming basics.",
+  "image": "ipfs://bafybeig4lnwpgpj4ve2uza5q45wq3oe5kimnvt5bob7qplonqc6x7mh2o4",
+  "image_mimetype": "image/png",
+  "properties": {
+    "protocol": "CryptoLwei",
+    "network": "Algorand TestNet",
+    "module": "Blockchain Fundamentals",
+    "achievement": "Foundation Builder",
+    "tier": "Beginner",
+    "lessons_completed": 2,
+    "topics_mastered": ["Pure Proof-of-Stake", "Smart Contracts", "PyTeal", "Atomic Transactions"],
+    "version": "1.0",
+    "date_earned": "2025-01-01",
+    "rarity": "Common"
+  }
+}
+

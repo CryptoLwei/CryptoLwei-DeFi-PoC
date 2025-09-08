@@ -1,0 +1,254 @@
+#pragma version 10
+#pragma typetrack false
+
+// smart_contracts.learning_progress.contract.LearningProgress.__algopy_entrypoint_with_init() -> uint64:
+main:
+    intcblock 1 0
+    bytecblock "total_students" "total_lessons_completed" 0x151f7c75 0x0000000000000000
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/learning_progress/contract.py:9
+    // self.admin = Txn.sender
+    pushbytes "admin"
+    txn Sender
+    app_global_put
+    // smart_contracts/learning_progress/contract.py:10
+    // self.total_students = arc4.UInt64(0)
+    bytec_0 // "total_students"
+    bytec_3 // 0x0000000000000000
+    app_global_put
+    // smart_contracts/learning_progress/contract.py:11
+    // self.total_lessons_completed = arc4.UInt64(0)
+    bytec_1 // "total_lessons_completed"
+    bytec_3 // 0x0000000000000000
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/learning_progress/contract.py:6
+    // class LearningProgress(ARC4Contract):
+    txn NumAppArgs
+    bz main_bare_routing@10
+    pushbytess 0xf70b8006 0x6e39ee39 0x3d8cedd8 0x5620c3d5 0xe3fee53a // method "setup_contract()string", method "register_student()bool", method "complete_lesson(uint64)uint64", method "get_student_stats(address)(uint64,uint64,uint64)", method "get_global_stats()(uint64,uint64)"
+    txna ApplicationArgs 0
+    match main_setup_contract_route@5 main_register_student_route@6 main_complete_lesson_route@7 main_get_student_stats_route@8 main_get_global_stats_route@9
+
+main_after_if_else@12:
+    // smart_contracts/learning_progress/contract.py:6
+    // class LearningProgress(ARC4Contract):
+    intc_1 // 0
+    return
+
+main_get_global_stats_route@9:
+    // smart_contracts/learning_progress/contract.py:47
+    // @abimethod
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub get_global_stats
+    concat
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+main_get_student_stats_route@8:
+    // smart_contracts/learning_progress/contract.py:36
+    // @abimethod
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    pushbytes 0x151f7c75000000000000000200000000000000370000000000000002
+    log
+    intc_0 // 1
+    return
+
+main_complete_lesson_route@7:
+    // smart_contracts/learning_progress/contract.py:24
+    // @abimethod
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    // smart_contracts/learning_progress/contract.py:6
+    // class LearningProgress(ARC4Contract):
+    txna ApplicationArgs 1
+    // smart_contracts/learning_progress/contract.py:24
+    // @abimethod
+    callsub complete_lesson
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+main_register_student_route@6:
+    // smart_contracts/learning_progress/contract.py:18
+    // @abimethod
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub register_student
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+main_setup_contract_route@5:
+    // smart_contracts/learning_progress/contract.py:13
+    // @abimethod
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    pushbytes 0x151f7c7500264c6561726e696e672050726f677265737320436f6e747261637420496e697469616c697a6564
+    log
+    intc_0 // 1
+    return
+
+main_bare_routing@10:
+    // smart_contracts/learning_progress/contract.py:6
+    // class LearningProgress(ARC4Contract):
+    txn OnCompletion
+    bnz main_after_if_else@12
+    txn ApplicationID
+    !
+    assert // can only call when creating
+    intc_0 // 1
+    return
+
+
+// smart_contracts.learning_progress.contract.LearningProgress.register_student() -> bytes:
+register_student:
+    // smart_contracts/learning_progress/contract.py:21
+    // self.total_students = arc4.UInt64(self.total_students.native + 1)
+    intc_1 // 0
+    bytec_0 // "total_students"
+    app_global_get_ex
+    assert // check self.total_students exists
+    btoi
+    intc_0 // 1
+    +
+    itob
+    bytec_0 // "total_students"
+    swap
+    app_global_put
+    // smart_contracts/learning_progress/contract.py:22
+    // return arc4.Bool(True)
+    pushbytes 0x80
+    retsub
+
+
+// smart_contracts.learning_progress.contract.LearningProgress.complete_lesson(lesson_id: bytes) -> bytes:
+complete_lesson:
+    // smart_contracts/learning_progress/contract.py:24-25
+    // @abimethod
+    // def complete_lesson(self, lesson_id: arc4.UInt64) -> arc4.UInt64:
+    proto 1 1
+    // smart_contracts/learning_progress/contract.py:27
+    // assert lesson_id.native >= 1 and lesson_id.native <= 6, "Invalid lesson ID"
+    frame_dig -1
+    btoi
+    dup
+    bz complete_lesson_bool_false@3
+    frame_dig 0
+    pushint 6 // 6
+    <=
+    bz complete_lesson_bool_false@3
+    intc_0 // 1
+
+complete_lesson_bool_merge@4:
+    // smart_contracts/learning_progress/contract.py:27
+    // assert lesson_id.native >= 1 and lesson_id.native <= 6, "Invalid lesson ID"
+    assert // Invalid lesson ID
+    // smart_contracts/learning_progress/contract.py:55
+    // if lesson_id.native <= 2:
+    frame_dig 0
+    pushint 2 // 2
+    <=
+    bz complete_lesson_else_body@7
+    // smart_contracts/learning_progress/contract.py:56
+    // return arc4.UInt64(25)  # Beginner
+    pushbytes 0x0000000000000019
+
+complete_lesson_after_inlined_smart_contracts.learning_progress.contract.LearningProgress._calculate_reward@10:
+    // smart_contracts/learning_progress/contract.py:31
+    // self.total_lessons_completed.native + 1
+    intc_1 // 0
+    bytec_1 // "total_lessons_completed"
+    app_global_get_ex
+    assert // check self.total_lessons_completed exists
+    btoi
+    intc_0 // 1
+    +
+    // smart_contracts/learning_progress/contract.py:30-32
+    // self.total_lessons_completed = arc4.UInt64(
+    //     self.total_lessons_completed.native + 1
+    // )
+    itob
+    // smart_contracts/learning_progress/contract.py:30
+    // self.total_lessons_completed = arc4.UInt64(
+    bytec_1 // "total_lessons_completed"
+    // smart_contracts/learning_progress/contract.py:30-32
+    // self.total_lessons_completed = arc4.UInt64(
+    //     self.total_lessons_completed.native + 1
+    // )
+    swap
+    app_global_put
+    // smart_contracts/learning_progress/contract.py:34
+    // return reward
+    swap
+    retsub
+
+complete_lesson_else_body@7:
+    // smart_contracts/learning_progress/contract.py:57
+    // elif lesson_id.native <= 4:
+    frame_dig 0
+    pushint 4 // 4
+    <=
+    bz complete_lesson_else_body@9
+    // smart_contracts/learning_progress/contract.py:58
+    // return arc4.UInt64(40)  # Intermediate
+    pushbytes 0x0000000000000028
+    // smart_contracts/learning_progress/contract.py:29
+    // reward = self._calculate_reward(lesson_id)
+    b complete_lesson_after_inlined_smart_contracts.learning_progress.contract.LearningProgress._calculate_reward@10
+
+complete_lesson_else_body@9:
+    // smart_contracts/learning_progress/contract.py:60
+    // return arc4.UInt64(75)  # Advanced
+    pushbytes 0x000000000000004b
+    // smart_contracts/learning_progress/contract.py:29
+    // reward = self._calculate_reward(lesson_id)
+    b complete_lesson_after_inlined_smart_contracts.learning_progress.contract.LearningProgress._calculate_reward@10
+
+complete_lesson_bool_false@3:
+    intc_1 // 0
+    b complete_lesson_bool_merge@4
+
+
+// smart_contracts.learning_progress.contract.LearningProgress.get_global_stats() -> bytes, bytes:
+get_global_stats:
+    // smart_contracts/learning_progress/contract.py:50
+    // return self.total_students, self.total_lessons_completed
+    intc_1 // 0
+    bytec_0 // "total_students"
+    app_global_get_ex
+    assert // check self.total_students exists
+    intc_1 // 0
+    bytec_1 // "total_lessons_completed"
+    app_global_get_ex
+    assert // check self.total_lessons_completed exists
+    retsub
